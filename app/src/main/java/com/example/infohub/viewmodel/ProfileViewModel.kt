@@ -1,0 +1,36 @@
+package com.example.infohub.viewmodel
+
+import android.content.Context
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.*
+import androidx.datastore.preferences.preferencesDataStore
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
+
+val Context.themeDataStore: DataStore<Preferences> by preferencesDataStore(name = "settings")
+
+enum class ThemeMode(val label: String) {
+    SYSTEM("跟随系统"),
+    LIGHT("浅色模式"),
+    DARK("深色模式")
+}
+
+class ProfileViewModel(context: Context) {
+
+    private val dataStore = context.themeDataStore
+
+    val themeMode: Flow<ThemeMode> = dataStore.data.map { prefs ->
+        val value = prefs[THEME_MODE_KEY] ?: ThemeMode.SYSTEM.ordinal
+        ThemeMode.values().getOrElse(value) { ThemeMode.SYSTEM }
+    }
+
+    suspend fun setThemeMode(mode: ThemeMode) {
+        dataStore.edit { prefs ->
+            prefs[THEME_MODE_KEY] = mode.ordinal
+        }
+    }
+
+    companion object {
+        private val THEME_MODE_KEY = intPreferencesKey("theme_mode")
+    }
+}

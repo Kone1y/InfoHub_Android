@@ -1,0 +1,33 @@
+package com.example.infohub.ui.theme
+
+import androidx.compose.ui.graphics.Color
+
+val LightPrimary = Color(0xFF1A73E8)
+val LightOnPrimary = Color(0xFFFFFFFF)
+val LightPrimaryContainer = Color(0xFFD3E3FD)
+val LightOnPrimaryContainer = Color(0xFF041E49)
+val LightSecondary = Color(0xFF5F6368)
+val LightOnSecondary = Color(0xFFFFFFFF)
+val LightSecondaryContainer = Color(0xFFE3E3E3)
+val LightBackground = Color(0xFFF8F9FA)
+val LightOnBackground = Color(0xFF1F1F1F)
+val LightSurface = Color(0xFFFFFFFF)
+val LightOnSurface = Color(0xFF1F1F1F)
+val LightSurfaceVariant = Color(0xFFE8EAED)
+val LightOutline = Color(0xFFBDC1C6)
+val LightError = Color(0xFFD93025)
+
+val DarkPrimary = Color(0xFFA8C7FA)
+val DarkOnPrimary = Color(0xFF062E6F)
+val DarkPrimaryContainer = Color(0xFF0D47A1)
+val DarkOnPrimaryContainer = Color(0xFFD3E3FD)
+val DarkSecondary = Color(0xFF9AA0A6)
+val DarkOnSecondary = Color(0xFF202124)
+val DarkSecondaryContainer = Color(0xFF3C4043)
+val DarkBackground = Color(0xFF121212)
+val DarkOnBackground = Color(0xFFE8EAED)
+val DarkSurface = Color(0xFF1E1E1E)
+val DarkOnSurface = Color(0xFFE8EAED)
+val DarkSurfaceVariant = Color(0xFF2D2D2D)
+val DarkOutline = Color(0xFF5F6368)
+val DarkError = Color(0xFFEA4335)

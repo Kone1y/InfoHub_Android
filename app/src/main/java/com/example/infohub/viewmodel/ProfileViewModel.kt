@@ -24,13 +24,35 @@ class ProfileViewModel(context: Context) {
         ThemeMode.values().getOrElse(value) { ThemeMode.SYSTEM }
     }
 
+    val nickname: Flow<String> = dataStore.data.map { prefs ->
+        prefs[NICKNAME_KEY] ?: "InfoHub 用户"
+    }
+
+    val language: Flow<String> = dataStore.data.map { prefs ->
+        prefs[LANGUAGE_KEY] ?: "zh"
+    }
+
     suspend fun setThemeMode(mode: ThemeMode) {
         dataStore.edit { prefs ->
             prefs[THEME_MODE_KEY] = mode.ordinal
         }
     }
 
+    suspend fun setNickname(name: String) {
+        dataStore.edit { prefs ->
+            prefs[NICKNAME_KEY] = name
+        }
+    }
+
+    suspend fun setLanguage(lang: String) {
+        dataStore.edit { prefs ->
+            prefs[LANGUAGE_KEY] = lang
+        }
+    }
+
     companion object {
         private val THEME_MODE_KEY = intPreferencesKey("theme_mode")
+        private val NICKNAME_KEY = stringPreferencesKey("nickname")
+        private val LANGUAGE_KEY = stringPreferencesKey("language")
     }
 }

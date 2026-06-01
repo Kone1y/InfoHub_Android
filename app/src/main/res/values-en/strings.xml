@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">InfoHub</string>
+    <string name="tab_home">Home</string>
+    <string name="tab_weather">Weather</string>
+    <string name="tab_todo">Todo</string>
+    <string name="tab_notes">Notes</string>
+    <string name="tab_profile">Profile</string>
+
+    <!-- Home -->
+    <string name="home_title">InfoHub</string>
+    <string name="search_news">Search news…</string>
+    <string name="search">Search</string>
+    <string name="bookmarks">Bookmarks</string>
+    <string name="retry">Retry</string>
+    <string name="no_results">No results found</string>
+    <string name="no_news">No news available</string>
+    <string name="article_detail">Article Detail</string>
+    <string name="bookmark">Bookmark</string>
+    <string name="remove_bookmark">Remove Bookmark</string>
+    <string name="unknown_source">Unknown Source</string>
+    <string name="no_content">No content</string>
+    <string name="author">Author: %1$s</string>
+
+    <!-- Weather -->
+    <string name="search_city">Search City</string>
+    <string name="enter_city">Enter city name…</string>
+    <string name="recent_searches">Recent Searches</string>
+    <string name="weather_forecast">Weather Forecast</string>
+    <string name="feels_like">Feels Like</string>
+    <string name="humidity">Humidity</string>
+    <string name="wind_speed">Wind</string>
+    <string name="weather_load_failed">Weather load failed</string>
+    <string name="switch_city">Switch City</string>
+    <string name="refresh">Refresh</string>
+
+    <!-- Todo -->
+    <string name="todo_schedule">Todo &amp; Schedule</string>
+    <string name="add_todo">Add Todo</string>
+    <string name="edit_todo">Edit Todo</string>
+    <string name="todo_title">Title</string>
+    <string name="todo_description">Description</string>
+    <string name="due_date">Due Date</string>
+    <string name="priority">Priority</string>
+    <string name="repeat">Repeat</string>
+    <string name="reminder">Reminder</string>
+    <string name="no_reminder">No reminder</string>
+    <string name="minutes_before">%1$d min before</string>
+    <string name="set_due_date">Set Due Date</string>
+    <string name="no_todo_today">No todo for today</string>
+    <string name="coming_soon">Coming in Phase 2</string>
+
+    <!-- Notes -->
+    <string name="add_note">New Note</string>
+    <string name="edit_note">Edit Note</string>
+    <string name="new_note">New Note</string>
+    <string name="untitled">Untitled</string>
+    <string name="search_notes">Search notes…</string>
+    <string name="no_notes">No notes yet. Tap + to create one</string>
+    <string name="no_match_notes">No matching notes</string>
+    <string name="tags_hint">Tags (comma separated)</string>
+    <string name="start_writing">Start writing…</string>
+
+    <!-- Profile -->
+    <string name="profile">Profile</string>
+    <string name="infohub_user">InfoHub User</string>
+    <string name="my_bookmarks">My Bookmarks</string>
+    <string name="bookmark_count">%1$d articles</string>
+    <string name="appearance">Appearance</string>
+    <string name="follow_system">Follow System</string>
+    <string name="light_mode">Light Mode</string>
+    <string name="dark_mode">Dark Mode</string>
+    <string name="about">About</string>
+    <string name="version">Version</string>
+    <string name="nickname">Nickname</string>
+    <string name="edit_nickname">Edit Nickname</string>
+    <string name="avatar">Avatar</string>
+    <string name="settings">Settings</string>
+
+    <!-- Common -->
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="confirm">Confirm</string>
+    <string name="delete">Delete</string>
+    <string name="back">Back</string>
+    <string name="all">All</string>
+</resources>

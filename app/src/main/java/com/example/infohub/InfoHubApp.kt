@@ -3,6 +3,7 @@ package com.example.infohub
 import android.app.Application
 import androidx.room.Room
 import com.example.infohub.data.db.AppDatabase
+import com.example.infohub.data.db.migration.Migration_1_2
 import com.example.infohub.data.api.NewsApiService
 import com.example.infohub.data.api.WeatherApiService
 import com.example.infohub.data.repository.ArticleRepository
@@ -23,7 +24,10 @@ class InfoHubApp : Application() {
             applicationContext,
             AppDatabase::class.java,
             "infohub_database"
-        ).build()
+        )
+            .addMigrations(Migration_1_2)
+            .fallbackToDestructiveMigration()
+            .build()
     }
 
     private val okHttpClient: OkHttpClient by lazy {

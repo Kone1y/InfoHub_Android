@@ -13,6 +13,7 @@ import androidx.compose.ui.unit.dp
 import com.example.infohub.viewmodel.ProfileViewModel
 import com.example.infohub.viewmodel.ThemeMode
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -23,11 +24,15 @@ fun ProfileScreen(
     onThemeModeChange: (ThemeMode) -> Unit = {}
 ) {
     var currentTheme by remember { mutableStateOf(ThemeMode.SYSTEM) }
+    var nickname by remember { mutableStateOf("InfoHub 用户") }
+    var language by remember { mutableStateOf("zh") }
+    var showNicknameDialog by remember { mutableStateOf(false) }
+    val scope = rememberCoroutineScope()
 
     LaunchedEffect(Unit) {
-        viewModel.themeMode.collectLatest { mode ->
-            currentTheme = mode
-        }
+        launch { viewModel.themeMode.collectLatest { mode -> currentTheme = mode } }
+        launch { viewModel.nickname.collectLatest { name -> nickname = name } }
+        launch { viewModel.language.collectLatest { lang -> language = lang } }
     }
 
     Scaffold(
@@ -41,8 +46,9 @@ fun ProfileScreen(
                 .padding(padding)
                 .verticalScroll(rememberScrollState())
         ) {
+            // User header
             ListItem(
-                headlineContent = { Text("InfoHub 用户") },
+                headlineContent = { Text(nickname) },
                 leadingContent = {
                     Icon(
                         Icons.Default.Person,
@@ -50,6 +56,11 @@ fun ProfileScreen(
                         modifier = Modifier.size(40.dp),
                         tint = MaterialTheme.colorScheme.primary
                     )
+                },
+                trailingContent = {
+                    TextButton(onClick = { showNicknameDialog = true }) {
+                        Text("编辑")
+                    }
                 }
             )
 
@@ -58,14 +69,13 @@ fun ProfileScreen(
             ListItem(
                 headlineContent = { Text("我的收藏") },
                 supportingContent = { Text("$bookmarkCount 篇文章") },
-                leadingContent = {
-                    Icon(Icons.Default.Bookmark, contentDescription = null)
-                },
+                leadingContent = { Icon(Icons.Default.Bookmark, contentDescription = null) },
                 modifier = Modifier.clickable(onClick = onBookmarksClick)
             )
 
             Divider()
 
+            // Theme settings
             Text(
                 text = "外观设置",
                 style = MaterialTheme.typography.titleSmall,
@@ -79,15 +89,52 @@ fun ProfileScreen(
                     leadingContent = {
                         RadioButton(
                             selected = currentTheme == mode,
-                            onClick = { onThemeModeChange(mode) }
+                            onClick = {
+                                scope.launch { viewModel.setThemeMode(mode) }
+                                onThemeModeChange(mode)
+                            }
                         )
                     },
-                    modifier = Modifier.clickable { onThemeModeChange(mode) }
+                    modifier = Modifier.clickable {
+                        scope.launch { viewModel.setThemeMode(mode) }
+                        onThemeModeChange(mode)
+                    }
                 )
             }
 
             Divider()
 
+            // Language settings
+            Text(
+                text = "语言设置",
+                style = MaterialTheme.typography.titleSmall,
+                color = MaterialTheme.colorScheme.outline,
+                modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp)
+            )
+
+            listOf(
+                "zh" to "中文",
+                "en" to "English"
+            ).forEach { (code, label) ->
+                ListItem(
+                    headlineContent = { Text(label) },
+                    leadingContent = {
+                        RadioButton(
+                            selected = language == code,
+                            onClick = {
+                                scope.launch { viewModel.setLanguage(code) }
+                            }
+                        )
+                    },
+                    modifier = Modifier.clickable {
+                        scope.launch { viewModel.setLanguage(code) }
+                    }
+                )
+            }
+
+            Divider()
+
+            // About
             Text(
                 text = "关于",
                 style = MaterialTheme.typography.titleSmall,
@@ -97,11 +144,35 @@ fun ProfileScreen(
 
             ListItem(
                 headlineContent = { Text("版本") },
-                supportingContent = { Text("1.0.0 (Phase 1)") },
-                leadingContent = {
-                    Icon(Icons.Default.Info, contentDescription = null)
-                }
+                supportingContent = { Text("2.0.0 (Phase 1+2)") },
+                leadingContent = { Icon(Icons.Default.Info, contentDescription = null) }
             )
         }
+    }
+
+    // Nickname dialog
+    if (showNicknameDialog) {
+        var editName by remember { mutableStateOf(nickname) }
+        AlertDialog(
+            onDismissRequest = { showNicknameDialog = false },
+            title = { Text("编辑昵称") },
+            text = {
+                OutlinedTextField(
+                    value = editName,
+                    onValueChange = { editName = it },
+                    singleLine = true,
+                    label = { Text("昵称") }
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    scope.launch { viewModel.setNickname(editName) }
+                    showNicknameDialog = false
+                }) { Text("保存") }
+            },
+            dismissButton = {
+                TextButton(onClick = { showNicknameDialog = false }) { Text("取消") }
+            }
+        )
     }
 }

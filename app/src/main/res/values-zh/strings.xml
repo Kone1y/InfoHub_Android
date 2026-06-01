@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">InfoHub</string>
+    <string name="tab_home">首页</string>
+    <string name="tab_weather">天气</string>
+    <string name="tab_todo">待办</string>
+    <string name="tab_notes">笔记</string>
+    <string name="tab_profile">我的</string>
+
+    <!-- Home -->
+    <string name="home_title">InfoHub</string>
+    <string name="search_news">搜索新闻…</string>
+    <string name="search">搜索</string>
+    <string name="bookmarks">收藏</string>
+    <string name="retry">重试</string>
+    <string name="no_results">没有找到相关文章</string>
+    <string name="no_news">暂无资讯</string>
+    <string name="article_detail">文章详情</string>
+    <string name="bookmark">收藏</string>
+    <string name="remove_bookmark">取消收藏</string>
+    <string name="unknown_source">未知来源</string>
+    <string name="no_content">暂无内容</string>
+    <string name="author">作者: %1$s</string>
+
+    <!-- Weather -->
+    <string name="search_city">搜索城市</string>
+    <string name="enter_city">输入城市名称…</string>
+    <string name="recent_searches">近期搜索</string>
+    <string name="weather_forecast">天气预报</string>
+    <string name="feels_like">体感</string>
+    <string name="humidity">湿度</string>
+    <string name="wind_speed">风速</string>
+    <string name="weather_load_failed">天气加载失败</string>
+    <string name="switch_city">切换城市</string>
+    <string name="refresh">刷新</string>
+
+    <!-- Todo -->
+    <string name="todo_schedule">待办日程</string>
+    <string name="add_todo">添加待办</string>
+    <string name="edit_todo">编辑待办</string>
+    <string name="todo_title">标题</string>
+    <string name="todo_description">描述</string>
+    <string name="due_date">截止日期</string>
+    <string name="priority">优先级</string>
+    <string name="repeat">重复</string>
+    <string name="reminder">提醒</string>
+    <string name="no_reminder">不提醒</string>
+    <string name="minutes_before">%1$d分钟前</string>
+    <string name="set_due_date">设置截止日期</string>
+    <string name="no_todo_today">当天没有待办</string>
+    <string name="coming_soon">即将上线</string>
+
+    <!-- Notes -->
+    <string name="add_note">新建笔记</string>
+    <string name="edit_note">编辑笔记</string>
+    <string name="new_note">新建笔记</string>
+    <string name="untitled">无标题</string>
+    <string name="search_notes">搜索笔记…</string>
+    <string name="no_notes">还没有笔记，点击 + 创建</string>
+    <string name="no_match_notes">没有匹配的笔记</string>
+    <string name="tags_hint">标签（逗号分隔）</string>
+    <string name="start_writing">开始写笔记…</string>
+
+    <!-- Profile -->
+    <string name="profile">我的</string>
+    <string name="infohub_user">InfoHub 用户</string>
+    <string name="my_bookmarks">我的收藏</string>
+    <string name="bookmark_count">%1$d 篇文章</string>
+    <string name="appearance">外观设置</string>
+    <string name="follow_system">跟随系统</string>
+    <string name="light_mode">浅色模式</string>
+    <string name="dark_mode">深色模式</string>
+    <string name="about">关于</string>
+    <string name="version">版本</string>
+    <string name="nickname">昵称</string>
+    <string name="edit_nickname">编辑昵称</string>
+    <string name="avatar">头像</string>
+    <string name="settings">设置</string>
+
+    <!-- Common -->
+    <string name="save">保存</string>
+    <string name="cancel">取消</string>
+    <string name="confirm">确定</string>
+    <string name="delete">删除</string>
+    <string name="back">返回</string>
+    <string name="all">全部</string>
+</resources>

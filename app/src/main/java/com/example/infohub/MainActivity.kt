@@ -19,7 +19,6 @@ import com.example.infohub.ui.navigation.AppNavHost
 import com.example.infohub.ui.navigation.Routes
 import com.example.infohub.ui.theme.InfoHubTheme
 import com.example.infohub.viewmodel.*
-import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -30,12 +29,6 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             var darkTheme by remember { mutableStateOf(false) }
-
-            LaunchedEffect(Unit) {
-                launch {
-                    app.weatherRepository // trigger initialization
-                }
-            }
 
             InfoHubTheme(darkTheme = darkTheme) {
                 InfoHubAppContent(
@@ -78,6 +71,12 @@ fun InfoHubAppContent(
         factory = WeatherViewModelFactory(app.weatherRepository)
     )
     val profileViewModel = ProfileViewModel(context = app)
+    val todoViewModel: TodoViewModel = viewModel(
+        factory = TodoViewModelFactory(app.database.todoDao())
+    )
+    val notesViewModel: NotesViewModel = viewModel(
+        factory = NotesViewModelFactory(app.database.noteDao())
+    )
 
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentDestination = navBackStackEntry?.destination
@@ -112,15 +111,17 @@ fun InfoHubAppContent(
                 }
             }
         }
-    ) { innerPadding ->
+    ) { _ ->
         AppNavHost(
             navController = navController,
             homeViewModel = homeViewModel,
             weatherViewModel = weatherViewModel,
             profileViewModel = profileViewModel,
+            todoViewModel = todoViewModel,
+            notesViewModel = notesViewModel,
             onThemeModeChange = { mode ->
                 when (mode) {
-                    ThemeMode.SYSTEM -> { /* follow system - TODO */ }
+                    ThemeMode.SYSTEM -> {}
                     ThemeMode.LIGHT -> onDarkThemeChange(false)
                     ThemeMode.DARK -> onDarkThemeChange(true)
                 }
